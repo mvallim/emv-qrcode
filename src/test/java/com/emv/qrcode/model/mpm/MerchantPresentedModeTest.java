@@ -20,6 +20,7 @@ import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 import org.apache.commons.codec.DecoderException;
 import org.apache.commons.codec.binary.Base64;
@@ -69,6 +70,20 @@ public class MerchantPresentedModeTest {
         + "SPORT6007BEIJING6107123456762950105123450205678900305098760405543210505ab"
         + "cde0605fghij0705klmno0805pqres0905tuvxy5010000110101i64280002ZH0102北京020"
         + "4最佳运输0304abcd65020080320016A011223344998877070812345678630432B3"));
+
+  }
+
+  @Test
+  public void testSuccessToStringWhenDefaultLocaleUsesArabicDigits() {
+
+    final Locale defaultLocale = Locale.getDefault();
+
+    try {
+      Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"));
+      testSuccessToString();
+    } finally {
+      Locale.setDefault(defaultLocale);
+    }
 
   }
 

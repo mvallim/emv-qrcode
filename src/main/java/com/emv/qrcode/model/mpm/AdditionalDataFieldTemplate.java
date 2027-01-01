@@ -16,6 +16,7 @@
 
 package com.emv.qrcode.model.mpm;
 
+import java.util.Locale;
 import java.util.Objects;
 
 import org.apache.commons.lang3.StringUtils;
@@ -62,7 +63,7 @@ public class AdditionalDataFieldTemplate implements TLV<String, AdditionalDataFi
       return StringUtils.EMPTY;
     }
 
-    return String.format("%s%02d%s", getTag(), string.length(), string);
+    return String.format(Locale.ROOT, "%s%02d%s", getTag(), string.length(), string);
   }
 
 }

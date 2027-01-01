@@ -16,6 +16,7 @@
 
 package com.emv.qrcode.model.mpm;
 
+import java.util.Locale;
 import java.util.Objects;
 
 import org.apache.commons.lang3.StringUtils;
@@ -69,7 +70,7 @@ public class PaymentSystemSpecificTemplate implements TLV<String, PaymentSystemS
       return StringUtils.EMPTY;
     }
 
-    return String.format("%s%02d%s", tag, string.length(), string);
+    return String.format(Locale.ROOT, "%s%02d%s", tag, string.length(), string);
   }
 
 }
