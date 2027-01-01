@@ -16,6 +16,8 @@
 
 package com.emv.qrcode.core.model.mpm;
 
+import java.util.Locale;
+
 import org.apache.commons.lang3.StringUtils;
 
 import com.emv.qrcode.core.model.TLV;
@@ -68,7 +70,7 @@ public class TagLengthString implements TLV<String, String> {
       return StringUtils.EMPTY;
     }
 
-    return String.format("%s%02d%s", tag, value.length(), value);
+    return String.format(Locale.ROOT, "%s%02d%s", tag, value.length(), value);
   }
 
 }
